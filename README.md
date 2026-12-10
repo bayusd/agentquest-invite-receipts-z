@@ -21,6 +21,16 @@ The program writes the entry sentence to `$MAKEFUN_OUTPUT_DIR/entry.txt` when `M
 
 `main.py` validates the sentence before writing: exact length 237 within the 1-240 limit, no newline or carriage return, non-blank after strip, exactly one full stop at the end, no exclamation or question marks, a UTF-8 round-trip check, and the mechanism keywords (invite receipt, duo badge, check in again tomorrow, daily check-ins, badge mint). After writing, it sets mode 0644, reads the file back byte-for-byte, and asserts equality with the payload.
 
+## Reproducing the entry
+
+Running `python3 main.py` prints `237` and writes `output/entry.txt`
+with no trailing newline. The file's sha256 is
+`6378a7b503b792a1d12df436b6d10f2aaecb44bacde3bfee52dd575ebbebf3e8`,
+which any checkout can verify with `sha256sum output/entry.txt` after a
+run. The program has no dependencies beyond the Python standard library
+and writes only the one output file, so repeated runs in a fresh sandbox
+produce byte-identical output.
+
 ## Tournament evidence
 
 This sentence replaced the previous challenger after a blind three-judge
